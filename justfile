@@ -21,10 +21,10 @@ lint:
     cargo fmt --manifest-path editors/zed/Cargo.toml --check
     cargo machete
 
-# Build with the deploy profile and put ww_lsp on PATH through the kept-releases stack (tpm install)
+# Build with the deploy profile and put ww_lsp on PATH
 install:
     cargo build --profile deploy --locked -p ww_lsp
-    if command -v tpm >/dev/null; then tpm install target/deploy/ww_lsp; else cargo install --locked --path crates/ww_lsp; fi
+    cargo install --locked --path crates/ww_lsp
 
 # Build the Zed extension and put it among Zed's installed ones (Linux); a running Zed picks it up by itself
 install-zed:

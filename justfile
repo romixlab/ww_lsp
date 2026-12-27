@@ -40,7 +40,7 @@ package-vscode:
 
 # Bring this PC up to main: pull, install, check --version against main
 deploy:
-    if command -v tpm >/dev/null; then tpm repos pull ww_lsp; else git pull --ff-only; fi
+    git pull --ff-only
     just install
     ww_lsp --version | grep -q "($(git rev-parse --short HEAD)" || { echo "ww_lsp --version does not show $(git rev-parse --short HEAD)"; ww_lsp --version; exit 1; }
     ww_lsp --version
